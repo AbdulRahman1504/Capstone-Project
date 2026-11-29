@@ -8,10 +8,14 @@ pipeline {
         APP_PORT = "3000"
     }
 
-    stages {
+   triggers {
+        githubPush()
+    }
 
+    stages {
         stage('Checkout') {
             steps {
+                echo 'Checking out source code'
                 checkout scm
             }
         }
