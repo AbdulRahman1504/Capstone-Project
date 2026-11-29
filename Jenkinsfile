@@ -4,7 +4,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "abdulrahman1504/devops-capstone"
-        APP_HOST = "13.203.219.154"
+        APP_HOST = "APP_PUBLIC_IP"
         APP_PORT = "3000"
     }
 
@@ -60,22 +60,22 @@ pipeline {
         }
 
         stage('Deploy') {
-            steps {
-                sshagent(credentials: ['app-ec2-ssh']) {
-                    sh '''
-                        ssh -o StrictHostKeyChecking=yes ubuntu@$APP_HOST "
-                            sudo docker pull $IMAGE_NAME:latest &&
-                            sudo docker rm -f devops-app || true
-                            sudo docker run -d \
-                              --restart unless-stopped \
-                              --name devops-app \
-                              -p 80:3000 \
-                              $IMAGE_NAME:latest
-                        "
-                    '''
-                }
-            }
+    steps {
+        sshagent(credentials: ['app-ec2-ssh']) {
+            sh '''
+                ssh -o StrictHostKeyChecking=yes ubuntu@$APP_HOST "
+                    sudo docker pull $IMAGE_NAME:latest &&
+                    (sudo docker rm -f devops-app 2>/dev/null || true) &&
+                    sudo docker run -d \
+                      --restart unless-stopped \
+                      --name devops-app \
+                      -p 80:3000 \
+                      $IMAGE_NAME:latest
+                "
+            '''
         }
+    }
+}
 
         stage('Verify Deployment') {
             steps {
