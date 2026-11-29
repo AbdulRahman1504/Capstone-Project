@@ -4,7 +4,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "abdulrahman1504/devops-capstone"
-        APP_HOST = "APP_PUBLIC_IP"
+        APP_HOST = "13.203.219.154"
         APP_PORT = "3000"
     }
 
