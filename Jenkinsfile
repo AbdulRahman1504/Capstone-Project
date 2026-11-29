@@ -3,8 +3,8 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "YOUR_DOCKERHUB_USERNAME/devops-capstone"
-        APP_HOST = "APP_PUBLIC_IP"
+        IMAGE_NAME = "abdulrahman1504/devops-capstone"
+        APP_HOST = "13.203.219.154"
         APP_PORT = "3000"
     }
 
