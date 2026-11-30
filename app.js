@@ -11,13 +11,44 @@ const server = http.createServer((req, res) => {
     res.end(`
         <html>
           <head>
-            <title>DevOps Capstone</title>
-          </head>
-          <body style="font-family: Arial; text-align: center; margin-top: 100px;">
-            <h1>DevOps Capstone Project</h1>
-            <h2>Node.js Application Successfully Deployed!</h2>
-            <p>CI/CD Pipeline: Jenkins + Docker + AWS EC2</p>
-            <p>Status: Running Successfully</p>
+            <title>DevOps Capstone Project</title>
+            <style>
+                body {
+                    font-family: Arial;
+                    text-align: center;
+                    background: #f4f4f4;
+                    padding: 30px;
+                }
+
+                img {
+                    max-width: 600px;
+                    width: 90%;
+                    margin: 15px;
+                    border-radius: 10px;
+                }
+
+                .logo {
+                    width: 180px;
+                    height: 180px;
+                    object-fit: contain;
+                }
+            </style>
+        </head>
+        <body>
+
+            <h1>DevOps Capstone Application</h1>
+
+            <img class="logo"
+                 src="/images/devops.png"
+                 alt="DevOps Logo">
+
+            <h2>Docker Screenshot</h2>
+            <img src="/screenshots/docker.png"
+                 alt="Docker Screenshot">
+
+            <h2>Grafana Monitoring Dashboard</h2>
+            <img src="/screenshots/grafana.png"
+                 alt="Grafana Screenshot">
           </body>
         </html>
     `);
