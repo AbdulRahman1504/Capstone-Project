@@ -37,9 +37,8 @@ const server = http.createServer((req, res) => {
         <body>
 
             <h1>DevOps Capstone Application</h1>
-
             <img class="logo"
-                 src="/images/devops.png"
+                 src="/images/Devops.png"
                  alt="DevOps Logo">
 
             <h2>Docker Screenshot</h2>
@@ -49,6 +48,16 @@ const server = http.createServer((req, res) => {
             <h2>Grafana Monitoring Dashboard</h2>
             <img src="/screenshots/grafana.png"
                  alt="Grafana Screenshot">
+
+            <h2>Prometheus Monitoring Dashboard</h2>
+            <img src="/screenshots/prometheus.png"
+                 alt="Prometheus Screenshot">
+
+                 <h2>Jenkins pipeline</h2>
+            <img src="/screenshots/jenkins.png"
+                 alt="Jenkins Screenshot">
+
+              
           </body>
         </html>
     `);
