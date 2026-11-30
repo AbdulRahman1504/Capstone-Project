@@ -38,11 +38,11 @@ const server = http.createServer((req, res) => {
 
             <h1>DevOps Capstone Application</h1>
             <img class="logo"
-                 src="/images/Devops.png"
+                 src="/Screenshot/Devops.png"
                  alt="DevOps Logo">
 
             <h2>Docker Screenshot</h2>
-            <img src="/screenshots/docker.png"
+            <img src="/Screenshot/docker.png"
                  alt="Docker Screenshot">
 
             <h2>Grafana Monitoring Dashboard</h2>
